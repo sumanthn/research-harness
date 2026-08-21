@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "literature-scan",
+  "domain": "general-research",
+  "objective": "Produce a concise landscape of approaches to evaluating long-horizon research agents.",
+  "background": "This example demonstrates a portable task whose behavior is supplied by a domain pack.",
+  "constraints": [
+    "Separate directly supported claims from synthesis or inference.",
+    "Include publication dates for time-sensitive sources."
+  ],
+  "inputs": [
+    {
+      "path": "inputs/brief.md",
+      "description": "Scoping notes supplied by the task author.",
+      "required": true
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "outputs/source-map.json",
+      "description": "Structured source provenance for the report.",
+      "required": true
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "report-present",
+      "description": "The final report exists at the domain-required path.",
+      "evaluator": "artifact-exists",
+      "weight": 1.0
+    },
+    {
+      "id": "sources-supported",
+      "description": "Material claims in the report have traceable source support.",
+      "evaluator": "citation-coverage",
+      "weight": 2.0
+    }
+  ],
+  "metadata": {
+    "owner": "example"
+  }
+}

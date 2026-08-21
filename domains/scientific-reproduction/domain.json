@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "scientific-reproduction",
+  "name": "Scientific Reproduction",
+  "description": "Reproduce reported scientific findings from supplied papers, data, and criteria.",
+  "system_prompt": "Work from the supplied study materials, create reproducible analysis code, record assumptions and failures, compare results with the target study, and produce the declared artifacts.",
+  "allowed_tools": [
+    "files.read",
+    "files.write",
+    "pdf.read",
+    "image.view",
+    "shell.execute",
+    "scholar.search"
+  ],
+  "required_deliverables": [
+    {
+      "path": "outputs/report/report.md",
+      "description": "A reproduction report covering methods, results, limitations, and comparison with the target study.",
+      "required": true
+    },
+    {
+      "path": "outputs/code",
+      "description": "Analysis source code sufficient to reproduce the reported results.",
+      "kind": "directory",
+      "required": true
+    }
+  ],
+  "evaluator_ids": [
+    "artifact-exists",
+    "checklist-judge",
+    "reproducibility"
+  ],
+  "metadata": {
+    "maintainer": "core"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "general-research",
+  "name": "General Research",
+  "description": "Source-grounded investigation and synthesis across non-specialized topics.",
+  "system_prompt": "Investigate the question systematically, distinguish evidence from inference, preserve source provenance, and produce the declared deliverables.",
+  "allowed_tools": [
+    "web.search",
+    "web.fetch",
+    "files.read",
+    "files.write"
+  ],
+  "required_deliverables": [
+    {
+      "path": "outputs/report.md",
+      "description": "A source-grounded final report.",
+      "required": true
+    }
+  ],
+  "evaluator_ids": [
+    "artifact-exists",
+    "citation-coverage"
+  ],
+  "metadata": {
+    "maintainer": "core"
+  }
+}
