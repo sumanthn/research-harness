@@ -6,6 +6,11 @@ The harness core coordinates research work but does not contain domain knowledge
 an installed capability package, not a free-form label. A task refers to a domain by stable id,
 and a prepared run snapshots the resolved task/domain contract before any agent executes.
 
+The handwritten long-running-task sketch and its refined architecture are documented in
+[long-running-harness-architecture.md](long-running-harness-architecture.md). Its central
+clarification is that the run controller surrounds the agent runtime: the agent chooses research
+actions, while the controller owns lifecycle, budgets, checkpoints, cancellation, and events.
+
 ```text
 task.json ──resolve──> domain.json
     │                     │
@@ -32,6 +37,21 @@ task.json ──resolve──> domain.json
 - `tasks.py` resolves a task against an installed domain and checks inputs/evaluators.
 - `runs.py` creates isolated workspaces and writes the immutable starting run manifest.
 - The CLI is a thin adapter over these APIs.
+
+## Refined component boundaries
+
+- **Run Controller** owns lifecycle, budgets, cancellation, checkpoints, and append-only events.
+- **Agent Runtime** owns the bounded model/tool loop and context compaction.
+- **Model Router** normalizes model providers, usage, tool calls, streaming, and errors.
+- **Capability Registry** resolves tools, skills, MCP capabilities, evaluators, and external
+  agents with authorization checks.
+- **Execution Environments** provide trusted-local, container, remote, GPU, or domain-specific
+  runtimes.
+- **Workspace and Artifact Inventory** separate stored bytes from provenance and validation.
+- **Completion Gate** verifies declared deliverables before a run becomes successful.
+- **Evaluator Engine** scores completed artifacts independently from the agent loop.
+- **Workflow Plugins** coordinate specialized research processes without creating a second agent
+  runtime.
 
 Input and deliverable paths are always relative. Inputs must live below `inputs/`, deliverables
 below `outputs/`, and absolute paths, `..` traversal, or symlink escapes are rejected before

@@ -52,4 +52,6 @@ See [docs/build-plan.md](docs/build-plan.md) for the phased implementation plan,
 [docs/architecture.md](docs/architecture.md) for the boundaries, and
 [docs/reference-analysis.md](docs/reference-analysis.md) for the comparison with the three
 projects in `../existing-projects`. The deeper execution-path review is in
-[docs/existing-project-agent-analysis.md](docs/existing-project-agent-analysis.md).
+[docs/existing-project-agent-analysis.md](docs/existing-project-agent-analysis.md), and the
+handwritten long-running-task architecture is refined in
+[docs/long-running-harness-architecture.md](docs/long-running-harness-architecture.md).
